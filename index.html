@@ -16,63 +16,38 @@
 <body>
 <header class="top">
   <a class="brand" href="./">Efes Bilgi Grafiği</a>
-  <nav aria-label="Sayfa bölümleri">
-    <a href="#nasil">Nasıl çalışır</a>
-    <a href="#celiskiler">Çelişkiler</a>
-    <a href="#kaynaklar">Kaynaklar</a>
+  <nav aria-label="Sayfalar">
+    <a href="hakkinda.html">Hakkında</a>
+    <a href="kaynaklar.html">Kaynaklar</a>
   </nav>
 </header>
 
 <main>
   <section class="ask">
     <h1>Efes hakkında bir soru sor</h1>
+    <p class="intro">Cevaplar arkeoloji yayınlarından gelir. Her bilginin yanında kaynağı yazar.</p>
     <form id="form" role="search">
       <label for="q" class="visually-hidden">Sorun</label>
       <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="300"
-             placeholder="Celsus Kütüphanesi'ni kim yaptırdı?" required>
+             placeholder="Bir yapı, kişi, yer ya da dönem sor" required>
       <button type="submit">Sor</button>
     </form>
     <p id="status" class="status" role="status"></p>
-    <ul id="examples" class="examples" aria-label="Örnek sorular">
-      <li><a href="?q=Celsus Kütüphanesi'ni kim yaptırdı?">Celsus Kütüphanesi'ni kim yaptırdı?</a></li>
-      <li><a href="?q=Efes ne zaman kuruldu?">Efes ne zaman kuruldu?</a></li>
-      <li><a href="?q=MS 2. yüzyılda Efes'te ne vardı?">MS 2. yüzyılda Efes'te ne vardı?</a></li>
-      <li><a href="?q=Güzel Artemis heykeli hangi müzede?">Güzel Artemis heykeli hangi müzede?</a></li>
-      <li><a href="?q=Who excavated the Prytaneion?">Who excavated the Prytaneion?</a></li>
-    </ul>
   </section>
 
   <article id="result" class="result" hidden></article>
 
-  <section id="nasil" class="block">
-    <h2>Nasıl çalışır</h2>
-    <p>Yayınlar bir kez bir dil modeliyle okundu ve içlerindeki bilgiler CIDOC CRM'e göre bir bilgi
-      grafiğine yazıldı: yapılar, kişiler, olaylar, tarihler. Her kaydın hangi yayından geldiği de saklandı.</p>
-    <p>Soru sorarken dil modeli kullanılmaz. Tarayıcın sorudaki adı ve tarihi bulur, sorunun türünü
-      tahmin eder ve hazır bir SPARQL sorgusunu kendi içinde çalıştırır. Soru bir
-      sunucuda değil, tarayıcında işlenir.</p>
-    <p>Grafik yalnız bu yayınlarda geçenleri bilir; çıkarım hataları içerebilir. Beylikler ve Osmanlı
-      dönemi için kayıt çok az. Önemli bir bilgiyi kullanmadan önce bağlı yayına bak.</p>
+  <section id="examples" class="examples" aria-labelledby="ornekler">
+    <h2 id="ornekler">Örnek sorular</h2>
+    <ul>
+      <li><a href="?q=Celsus%20K%C3%BCt%C3%BCphanesi%27ni%20kim%20yapt%C4%B1rd%C4%B1%3F">Celsus Kütüphanesi'ni kim yaptırdı?</a></li>
+      <li><a href="?q=Efes%20ne%20zaman%20kuruldu%3F">Efes ne zaman kuruldu?</a></li>
+      <li><a href="?q=MS%202.%20y%C3%BCzy%C4%B1lda%20Efes%27te%20ne%20vard%C4%B1%3F">MS 2. yüzyılda Efes'te ne vardı?</a></li>
+      <li><a href="?q=Artemis%20Tap%C4%B1na%C4%9F%C4%B1%20hakk%C4%B1nda%20bilgi%20ver">Artemis Tapınağı hakkında bilgi ver</a></li>
+      <li><a href="?q=G%C3%BCzel%20Artemis%20heykeli%20hangi%20m%C3%BCzede%3F">Güzel Artemis heykeli hangi müzede?</a></li>
+    </ul>
   </section>
-
-  <section id="celiskiler" class="block">
-    <h2>Kaynakların anlaşamadığı yerler</h2>
-    <p class="intro">Aynı bilgi için farklı yayınlar farklı değer veriyorsa ikisi de burada durur.
-      Güvenilirliği yüksek olan seçilir; eşitlikte karar verilmez.</p>
-    <div id="conflicts"></div>
-  </section>
-
-  <section id="kaynaklar" class="block">
-    <h2>Kaynaklar</h2>
-    <p class="intro">Grafikteki her kayıt bu yayınlardan birine bağlıdır. Güvenilirlik, yayının türünden
-      hesaplanır (0 ile 1 arası).</p>
-    <ol id="sources" class="refs"></ol>
-  </section>
+  <noscript><p>Bu site cevapları tarayıcıda hesaplar; JavaScript açık olmalı.</p></noscript>
 </main>
-
-<footer class="foot">
-  <p><span id="counts"></span> Değer etiketleri grafikteki hâliyle İngilizcedir.</p>
-</footer>
-<noscript><p class="noscript">Bu site cevapları tarayıcıda hesaplar; JavaScript açık olmalı.</p></noscript>
 </body>
 </html>

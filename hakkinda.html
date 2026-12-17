@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Efes Bilgi Grafiği nasıl çalışır, neyi bilmez ve yayınlar nerede anlaşamıyor.">
+<title>Hakkında · Efes Bilgi Grafiği</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/pages.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./">Efes Bilgi Grafiği</a>
+  <nav aria-label="Sayfalar">
+    <a href="hakkinda.html" aria-current="page">Hakkında</a>
+    <a href="kaynaklar.html">Kaynaklar</a>
+  </nav>
+</header>
+
+<main class="page">
+  <h1>Hakkında</h1>
+
+  <section>
+    <h2>Nasıl çalışır</h2>
+    <ol class="steps">
+      <li><b>Yayınlar okundu.</b> Efes üzerine arkeoloji yayınları bir kez bir dil modeliyle okundu. İçlerindeki
+        yapılar, kişiler, olaylar ve tarihler, geldikleri yayınla birlikte bir bilgi grafiğine yazıldı.</li>
+      <li><b>Sorun tarayıcında çözülür.</b> Sorudaki ad ve tarih bulunur, sorunun türü tahmin edilir ve grafikte
+        hazır bir sorgu çalışır. Bu adımda dil modeli kullanılmaz; sorun hiçbir sunucuya gönderilmez.</li>
+      <li><b>Cevap kaynağıyla gelir.</b> Her bilginin yanında onu söyleyen yayın yazar; tıklarsan künyesine gidersin.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Neyi bilmez</h2>
+    <p>Grafikte yalnız bu yayınlarda geçenler var ve çıkarımda hata olabilir. Beylikler ve Osmanlı dönemi için kayıt
+      çok az. Önemli bir bilgiyi kullanmadan önce yayının kendisine bak.</p>
+  </section>
+
+  <section>
+    <h2>Yayınların anlaşamadığı yerler</h2>
+    <p>Aynı bilgi için farklı yayınlar farklı değer veriyorsa hepsi gösterilir ve en güvenilir yayının verdiği öne çıkar.</p>
+    <div id="conflicts"></div>
+  </section>
+</main>
+</body>
+</html>
