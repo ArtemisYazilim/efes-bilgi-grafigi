@@ -50,8 +50,8 @@ export function features(masked) {
   return out;
 }
 
-/** [en olası tip, olasılığı]. */
-export function predict(masked, model) {
+/** [en olası tip, olasılığı]. excluded: varlığın sınıfına uymayan tipler (QA.impossibleTypes). */
+export function predict(masked, model, excluded = new Set()) {
   const counts = new Map();
   for (const f of features(masked)) {
     if (Object.hasOwn(model.vocab, f)) counts.set(model.vocab[f], (counts.get(model.vocab[f]) ?? 0) + 1);
@@ -62,6 +62,9 @@ export function predict(masked, model) {
   const scores = model.coef.map((row, t) => model.intercept[t] + pySum(x.map(([j, v]) => row[j] * v)));
   const top = Math.max(...scores);
   const exp = scores.map((s) => Math.exp(s - top));
-  const best = scores.indexOf(top);
-  return [model.types[best], exp[best] / pySum(exp)];
+  const all = pySum(exp);
+  const kept = model.types.map((type, t) => [type, exp[t] / all]).filter(([type]) => !excluded.has(type));
+  const total = pySum(kept.map(([, p]) => p));
+  const [type, p] = kept.reduce((best, item) => (item[1] > best[1] ? item : best));
+  return [type, p / total];
 }

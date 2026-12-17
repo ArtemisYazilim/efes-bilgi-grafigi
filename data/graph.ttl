@@ -2113,10 +2113,13 @@ km:Intestinal_parasites_from_public_and_private_latrines_and_the_harbour_canal_i
 
 km:Invasion_of_the_Goths a crm:E5_Event ;
     rdfs:label "Invasion of the Goths"@en ;
-    crm:P4_has_time-span km:537,
-        km:second_half_of_the_3rd_century_AD ;
-    crm:P67i_is_referred_to_by km:SourceDoc_1-steskal-2019-bathing-in-turkish-times,
-        km:SourceDoc_hellenistic-and-roman-library-buildings-in-asia-minor-2016-saint-petersburg-state-university ;
+    crm:P4_has_time-span km:second_half_of_the_3rd_century_AD ;
+    crm:P67i_is_referred_to_by km:SourceDoc_hellenistic-and-roman-library-buildings-in-asia-minor-2016-saint-petersburg-state-university .
+
+km:Invasion_of_the_Goths_Rome_537 a crm:E5_Event ;
+    rdfs:label "Invasion of the Goths (Rome, 537)"@en ;
+    crm:P4_has_time-span km:537 ;
+    crm:P67i_is_referred_to_by km:SourceDoc_1-steskal-2019-bathing-in-turkish-times ;
     crm:P7_took_place_at km:Rome .
 
 km:Invasion_period a crm:E5_Event ;
@@ -4741,6 +4744,11 @@ km:54_BC a crm:E52_Time-Span ;
     km:beginYear -54 ;
     km:endYear -54 .
 
+km:570s_BC_to_mid_5th_century_BC a crm:E52_Time-Span ;
+    rdfs:label "570s BC to mid-5th century BC"@en ;
+    km:beginYear -579 ;
+    km:endYear -425 .
+
 km:6000_BC a crm:E52_Time-Span ;
     rdfs:label "6000 BC"@en ;
     km:beginYear -6000 ;
@@ -4773,11 +4781,6 @@ km:7000_6700_cal_yr_BP a crm:E52_Time-Span ;
     rdfs:label "7000-6700 cal yr BP"@en ;
     km:beginYear -5050 ;
     km:endYear -4750 .
-
-km:70s_BC_to_mid_5th_century_BC a crm:E52_Time-Span ;
-    rdfs:label "70s BC to mid-5th century BC"@en ;
-    km:beginYear -476 ;
-    km:endYear -425 .
 
 km:7570_7420 a crm:E52_Time-Span ;
     rdfs:label "7570–7420"@en .
@@ -8923,7 +8926,7 @@ km:Constantinople a crm:E53_Place ;
 km:Construction_of_the_Temple_of_Artemis a crm:E12_Production ;
     rdfs:label "Construction of the Temple of Artemis"@en ;
     crm:P14_carried_out_by km:Amazons ;
-    crm:P4_has_time-span km:70s_BC_to_mid_5th_century_BC,
+    crm:P4_has_time-span km:570s_BC_to_mid_5th_century_BC,
         km:late_Archaic_times ;
     crm:P67i_is_referred_to_by km:SourceDoc_1-s2-0-s2352409x23005114-main,
         km:SourceDoc_constructing-and-reconstructing-asia-minors-history-and-identity-during-the-imperial-age-the-amazons-in-ionia-and-aeolis-2022-university-of-ljubljana-press,

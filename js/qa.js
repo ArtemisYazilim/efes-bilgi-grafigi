@@ -236,6 +236,13 @@ export class QA {
 
   // ── akış ─────────────────────────────────────────────────────────────────
 
+  /** Kişi "kim yaptı"nın nesnesi, yapı "ne yaptı"nın öznesi olamaz. */
+  impossibleTypes(entity) {
+    return new Set(!entity ? [] : Object.entries(this.qa.templates).filter(([, spec]) =>
+      spec.not_classes?.includes(entity.class) || (spec.only_classes && !spec.only_classes.includes(entity.class)))
+      .map(([type]) => type));
+  }
+
   /** Bağlanan şey konu değil, sorudaki genel bir tür/malzeme kelimesi mi ("hangi şehirde")? */
   isTypeWord(entity) {
     return this.conceptClasses.has(entity.class) && (entity.tokens.length < 2 || entity.coverage < 0.9);
@@ -258,7 +265,7 @@ export class QA {
 
     const { masked, entity, years } = prepare(q, this.linker, this.time);
     lang = this.languageWithoutEntity(q, entity);
-    let [type, prob] = predict(masked, this.model);
+    let [type, prob] = predict(masked, this.model, this.impossibleTypes(entity));
     // Zamanlı "X'te ne oldu" bir zaman aralığı sorusudur; zamansızı olay listesi.
     if (years && type === "events_at") type = "time_range";
     if (type === "time_range" && !years) type = "events_at";

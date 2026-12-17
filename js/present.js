@@ -110,6 +110,10 @@ export class Presenter {
     if (row.viaLabel) {
       const viaEvent = evidence.between([row.viaLabel], row.valueLabel);
       if (viaEvent.length) return viaEvent;
+      // Kişinin eseri ("works"): eser -> yaratım olayı -> kişi.
+      const viaWork = [...evidence.between([row.valueLabel], row.viaLabel),
+        ...labels.flatMap((label) => evidence.between([row.viaLabel], label))];
+      if (viaWork.length) return viaWork;
     }
     return this.linking(labels, row.valueLabel);
   }

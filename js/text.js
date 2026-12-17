@@ -30,6 +30,9 @@ export function wordSpans(text) {
 
 export const words = (text) => wordSpans(text).map(([w]) => w);
 
+/** 1904, II: canon()'un dokunmadığı sayılar. */
+export const isNumeral = (word) => KEEP_AS_IS.test(word);
+
 export const isDigits = (word) => /^[0-9]+$/.test(word);
 
 /** Python 3.12+ sum(): yuvarlama hatası telafili. Skorlar iki tarafta aynı çıksın diye. */
