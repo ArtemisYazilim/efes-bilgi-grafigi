@@ -1,6 +1,6 @@
 // Soru sayfası. Soru-cevap modülleri ve grafik arka planda iner; form hemen kullanılabilir.
 
-import { $, citation, decimal, h, integer, load, shortName } from "./ui.js";
+import { $, citation, decimal, h, integer, load, shortName } from "./page_helpers.js";
 
 const DETAILS = {
   tr: { how: "Bu cevap nasıl bulundu?", entity: "Aranan", type: "Soru türü", years: "Yıl aralığı", rows: "Bulunan kayıt",
@@ -20,8 +20,8 @@ function setStatus(text, isError = false) {
 
 const ready = (async () => {
   const [{ QA }, { Evidence }, { Presenter }, { Turkish }] = await Promise.all([
-    import("./qa.js"), import("./evidence.js"), import("./present.js"), import("./turkish.js")]);
-  const [qa, evidence, names] = await Promise.all([QA.open(load), load("evidence.json"), load("tr.json", "i18n")]);
+    import("./sparql_template_answerer.js"), import("./answer_provenance.js"), import("./answer_display.js"), import("./turkish_display.js")]);
+  const [qa, evidence, names] = await Promise.all([QA.open(load), load("answer_provenance.json"), load("turkish.json", "translations")]);
   const turkish = new Turkish(JSON.parse(names), qa.qa.tr_by_label);
   return { qa, presenter: new Presenter({ qa, turkish, evidence: new Evidence(JSON.parse(evidence)) }) };
 })();

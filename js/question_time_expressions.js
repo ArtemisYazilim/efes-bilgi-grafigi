@@ -1,7 +1,7 @@
-// Sorudaki zaman ifadesi -> yıl aralığı: agents/time_agent.py'nin soru tarafı.
-// MÖ yıllar negatiftir. Dönem adları qa.json'dan (data/periods.json) gelir.
+// Sorudaki zaman ifadesi -> yıl aralığı: pipeline_agents/time_span_agent.py'nin soru tarafı.
+// MÖ yıllar negatiftir. Dönem adları question_answering_settings.json'dan (data/historical_period_years.json) gelir.
 
-import { fold } from "./text.js";
+import { fold } from "./text_normalization.js";
 
 const CENTURY_WORDS = Object.fromEntries(
   ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",

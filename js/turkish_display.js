@@ -1,8 +1,8 @@
 // Grafikteki İngilizce tarih ve adların Türkçe görünüşü. Yalnız gösterim içindir:
-// cevabı qa.js bulur, burası metni değiştirir. Tarihler kuralla çevrilir; kurala
-// uymayanlar ve olay adları i18n/tr.json'da. Çevrilemeyen değer olduğu gibi kalır.
+// cevabı sparql_template_answerer.js bulur, burası metni değiştirir. Tarihler kuralla çevrilir; kurala
+// uymayanlar ve olay adları translations/turkish.json'da. Çevrilemeyen değer olduğu gibi kalır.
 
-import { fold } from "./text.js";
+import { fold } from "./text_normalization.js";
 
 const ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
   "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth"];
@@ -95,7 +95,7 @@ export class Turkish {
     const index = (table) => new Map(Object.entries(table).map(([k, v]) => [fold(k), v]));
     this.dates = index(dates);
     this.names = index(names);
-    this.byLabel = byLabel; // varlıkların Türkçe adları (qa.json)
+    this.byLabel = byLabel; // varlıkların Türkçe adları (question_answering_settings.json)
   }
 
   date(label) {

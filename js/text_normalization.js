@@ -1,5 +1,5 @@
-// Metin katlama ve kelimeler: webapp/entity_linker.py'nin üst yarısının karşılığı.
-// tests/test_site.py iki tarafın aynı sonucu verdiğini denetler.
+// Metin katlama ve kelimeler: question_answering/question_entity_linker.py'nin üst yarısının karşılığı.
+// tests/test_site_vs_python.py iki tarafın aynı sonucu verdiğini denetler.
 
 const FOLD = { ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u", "’": "'", "‘": "'" };
 

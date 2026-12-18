@@ -1,8 +1,8 @@
-// "Hakkında" ve "Kaynaklar" sayfaları: yalnız köken kaydını (evidence.json) okur.
+// "Hakkında" ve "Kaynaklar" sayfaları: yalnız köken kaydını (answer_provenance.json) okur.
 
-import { Evidence } from "./evidence.js";
-import { Turkish } from "./turkish.js";
-import { $, citation, decimal, h, integer, load, shortName } from "./ui.js";
+import { Evidence } from "./answer_provenance.js";
+import { Turkish } from "./turkish_display.js";
+import { $, citation, decimal, h, integer, load, shortName } from "./page_helpers.js";
 
 const RELATIONS = { "P4_has_time-span": "tarih", P54_has_current_permanent_location: "yer" };
 
@@ -32,7 +32,7 @@ function sourceGroups(sources) {
 }
 
 try {
-  const [evidence, qa, names] = (await Promise.all([load("evidence.json"), load("qa.json"), load("tr.json", "i18n")])).map((t) => JSON.parse(t));
+  const [evidence, qa, names] = (await Promise.all([load("answer_provenance.json"), load("question_answering_settings.json"), load("turkish.json", "translations")])).map((t) => JSON.parse(t));
   const { sources, facts, conflicts } = new Evidence(evidence);
   $("#counts")?.replaceChildren(`${integer.format(sources.length)} yayın, ${integer.format(facts.length)} kayıt.`);
   $("#sources")?.replaceChildren(...sourceGroups([...sources]));

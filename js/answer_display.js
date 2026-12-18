@@ -1,5 +1,5 @@
-// Cevabın görünüşü: qa.js'in satırları -> ekranda okunacak parçalar. DOM yok,
-// Node testi de bunu çalıştırır (tests/test_site_view.py).
+// Cevabın görünüşü: sparql_template_answerer.js'in satırları -> ekranda okunacak parçalar. DOM yok,
+// Node testi de bunu çalıştırır (tests/test_site_answer_display.py).
 //
 //   groups   az sayıda değer, büyük yazılır      "Kim yaptı?"
 //   table    etiket | değerler                   "Artemis Tapınağı hakkında bilgi"
@@ -8,8 +8,8 @@
 //
 // Her değer, onu söyleyen yayınları (refs) yanında taşır.
 
-import { norm } from "./evidence.js";
-import { format, uniq } from "./text.js";
+import { norm } from "./answer_provenance.js";
+import { format, uniq } from "./text_normalization.js";
 
 const TEXT = {
   tr: {
@@ -239,7 +239,7 @@ export class Presenter {
     const groups = timed ? [] : this.groups(a, labels);
     if (!timed && groups.length <= MAX_BIG_GROUPS) return this.finish(base, "groups", groups);
     if (type !== "when" && !timed) return this.finish(base, "groups", groups, VISIBLE_ROWS);
-    // qa.js en dar tarihlileri öne koyar: ilk sayfaya onlar girer, sayfa içinde zaman sırası geçerlidir.
+    // sparql_template_answerer.js en dar tarihlileri öne koyar: ilk sayfaya onlar girer, sayfa içinde zaman sırası geçerlidir.
     return this.finish(base, "timeline", this.timeline(a, labels));
   }
 

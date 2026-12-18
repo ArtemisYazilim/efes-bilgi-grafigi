@@ -1,11 +1,11 @@
-// Soru -> cevap, LLM'siz: webapp/template_qa.py'nin karşılığı.
-// Şablonlar, cümleler ve eşikler qa.json'dan gelir; burada yalnız akış var.
+// Soru -> cevap, LLM'siz: question_answering/sparql_template_answerer.py'nin karşılığı.
+// Şablonlar, cümleler ve eşikler question_answering_settings.json'dan gelir; burada yalnız akış var.
 
-import { predict, prepare } from "./classifier.js";
-import { Graph } from "./graph.js";
-import { EntityLinker } from "./linker.js";
-import { fold, format, uniq, words, wordSpans } from "./text.js";
-import { TimeParser } from "./time.js";
+import { predict, prepare } from "./question_type_classifier.js";
+import { Graph } from "./graph_sparql_store.js";
+import { EntityLinker } from "./question_entity_linker.js";
+import { fold, format, uniq, words, wordSpans } from "./text_normalization.js";
+import { TimeParser } from "./question_time_expressions.js";
 
 const RDFS_LABEL = "<http://www.w3.org/2000/01/rdf-schema#label>";
 const PRODUCED_BY = "<http://www.cidoc-crm.org/cidoc-crm/P108i_was_produced_by>";
@@ -59,7 +59,7 @@ export class QA {
   static async open(load, wasm) {
     const json = async (name) => JSON.parse(await load(name));
     const [entities, model, qa, graph] = await Promise.all([
-      json("entities.json"), json("qa_model.json"), json("qa.json"), Graph.open(load("graph.ttl"), wasm),
+      json("entities.json"), json("question_type_model.json"), json("question_answering_settings.json"), Graph.open(load("knowledge_graph.ttl"), wasm),
     ]);
     return new QA({ entities, model, qa, graph });
   }

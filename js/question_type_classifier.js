@@ -1,6 +1,6 @@
-// Soru tipi tahmini: webapp/question_types.py'nin tahmin tarafı (TF-IDF + LR, JSON model).
+// Soru tipi tahmini: question_answering/question_type_classifier.py'nin tahmin tarafı (TF-IDF + LR, JSON model).
 
-import { isDigits, pySum, wordSpans, words } from "./text.js";
+import { isDigits, pySum, wordSpans, words } from "./text_normalization.js";
 
 const ENTITY_MASK = "x";
 const TIME_MASK = "t";

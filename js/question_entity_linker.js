@@ -1,7 +1,7 @@
-// Varlık bağlama: webapp/entity_linker.py EntityLinker'ın karşılığı.
+// Varlık bağlama: question_answering/question_entity_linker.py EntityLinker'ın karşılığı.
 // Yöntemin gerekçesi (önek, yumuşama, IDF, kapsama) o dosyanın başında.
 
-import { canon, isDigits, isNumeral, pySum, uniq, words } from "./text.js";
+import { canon, isDigits, isNumeral, pySum, uniq, words } from "./text_normalization.js";
 
 const MIN_PREFIX = 4;
 const DICE_MIN = 0.8;

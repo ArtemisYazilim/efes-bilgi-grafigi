@@ -1,7 +1,7 @@
 // Köken: bir cevabın dayandığı kayıtlar ve o kayıtların geldiği yayınlar.
-// Veri evidence.json'dan (pipeline'ın PROV kaydı): her iddia kaynaklarını taşır.
+// Veri answer_provenance.json'dan (pipeline'ın PROV kaydı): her iddia kaynaklarını taşır.
 
-import { fold } from "./text.js";
+import { fold } from "./text_normalization.js";
 
 export const norm = (text) => fold(String(text ?? "")).replace(/\s+/g, " ").trim();
 
