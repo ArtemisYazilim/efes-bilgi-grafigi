@@ -35,6 +35,18 @@
   </section>
 
   <section>
+    <h2>Soru nasıl anlaşılır</h2>
+    <p>Hazır bir yapay zekâ modeli kullanılmaz. Sorudaki adı kurallar bulur: ad, grafikteki adlarla kelime kelime
+      karşılaştırılır; Türkçe ekler ve küçük yazım hataları tolere edilir. Tarih ifadeleri de kurallarla yıla çevrilir.
+      Sonra ad ve tarih sorudan çıkarılır ("Celsus Kütüphanesi'ni kim yaptırdı?" → "x kim yaptırdı") ve küçük bir
+      sınıflandırıcı sorunun türünü seçer: kim, ne zaman, nerede, malzeme, ölçü gibi 15 türden biri. Cevabı
+      sınıflandırıcı üretmez; seçilen türün grafikteki hazır sorgusu getirir.</p>
+    <p>Sınıflandırıcı TF-IDF ve lojistik regresyondan oluşur. Bir dil modeli 1043 soru kalıbı yazdı (594 Türkçe,
+      449 İngilizce); bunların %80'i grafikteki gerçek adlarla doldurularak 5004 eğitim örneğine dönüştü, kalanı
+      sınamaya ayrıldı. Ayrıca yazılmış 158 soruda tür %94, cevap %91 oranında doğru çıktı.</p>
+  </section>
+
+  <section>
     <h2>Neyi bilmez</h2>
     <p>Grafikte yalnız bu yayınlarda geçenler var ve çıkarımda hata olabilir. Beylikler ve Osmanlı dönemi için kayıt
       çok az. Önemli bir bilgiyi kullanmadan önce yayının kendisine bak.</p>
